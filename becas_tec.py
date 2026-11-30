@@ -1,180 +1,267 @@
-# Guarda las solicitudes en solicitudes.txt 
+# PROGRAMA PRINCIPAL - Sistema de Solicitud de Becas Tec (TC1038)
+
+# Simula el registro y evaluación de solicitudes de beca de nivel profesional
+
+# IMPORTANTE: el porcentaje que asigna el programa es solamente una simulación.
 
 import random
-import os
+from utilidades_becas import (pedir_entero, pedir_decimal, pedir_nombre,
+                              cargar_catalogo, cargar_solicitudes,
+                              guardar_solicitud, leer_seccion)
 
-ARCHIVO = "solicitudes.txt"
+ARCHIVO_CATALOGO = "catalogo_becas.txt"
+ARCHIVO_SOLICITUDES = "solicitudes.txt"
+ARCHIVO_INFO = "info_becas_tec.txt"
 
+# Columnas de la matriz del catálogo 
+COL_NOMBRE = 0
+COL_PROM_MIN = 1
+COL_PAA_MIN = 2
+COL_PORC_MIN = 3
+COL_PORC_MAX = 4
+COL_PROM_CONS = 5
+COL_PRIMER_INGRESO = 6
 
-def pedir_numero(mensaje, minimo, maximo):
-  
-    while True:
-        texto = input(mensaje).strip()
-        if texto.replace(".", "", 1).isdigit():
-            numero = float(texto)
-            if minimo <= numero <= maximo:
-                return numero
-        print("Dato no válido. Escribe un número entre", minimo, "y", maximo)
+ENCABEZADOS = ["Beca", "Promedio mínimo", "PAA mínimo (primer ingreso)",
+               "Porcentaje mínimo", "Porcentaje máximo",
+               "Promedio para conservarla", "Solo primer ingreso (S/N)"]
 
+FOLIO_INICIAL = 1001
 
-def pedir_nombre():
-  
-    while True:
-        nombre = input("Nombre completo del aspirante: ").strip()
-        if len(nombre.split()) >= 2 and nombre.replace(" ", "").isalpha():
-            return nombre.title()
-        print("Nombre no válido. Escribe nombre y apellido, solo con letras.")
+# OPCIÓN 1 - CONSULTAR BECAS
 
-
-def guardar_solicitud(ruta, solicitud):
-  
-    archivo = open(ruta, "a", encoding="utf-8")
-    archivo.write("|".join([str(dato) for dato in solicitud]) + "\n")
-    archivo.close()
-
-
-def cargar_solicitudes(ruta):
-
-    solicitudes = []
-    if os.path.exists(ruta):
-        archivo = open(ruta, "r", encoding="utf-8")
-        for linea in archivo:
-            if linea.strip() != "":
-                solicitudes.append(linea.strip().split("|"))
-        archivo.close()
-    return solicitudes
-
-# Matriz de becas: [nombre, promedio mínimo, porcentaje mínimo, porcentaje máximo]
-
-catalogo_becas = [
-    ["Beca socioeconómica", 85, 10, 80],
-    ["Beca al Talento académico", 90, 70, 70],
-    ["Prestamo educativo", 70, 5, 25],
-    ["Beca al talento estudiantil", 80, 10, 100],
-    ["Beca al talento emprendedor", 80, 70, 70],
-    ["Beca al talento creativo", 80, 70, 70],
-    ["Beca al Talento transformador", 80, 70, 70],
-    ["Lideres del mañana", 90, 100, 100]
-]
+def mostrar_catalogo_becas(catalogo):
+    
+    print("\n Catalogo de becas")
+    for i, beca in enumerate(catalogo, start=1):
+        print(i, ".", beca[COL_NOMBRE],
+              "- Promedio mínimo:", beca[COL_PROM_MIN],
+              "- Hasta:", beca[COL_PORC_MAX], "%")
 
 
-historial_solicitudes = cargar_solicitudes(ARCHIVO)
-
-
-def mostrar_catalogo_becas():
-    print("\n CATÁLOGO DE BECAS")
-    for i, beca in enumerate(catalogo_becas, start=1):
-        print(i, ".", beca[0], "- Promedio mínimo:", beca[1], "- Máx:", beca[3], "%")
-
-#Función para mostrar las becas y seleccionar una de interes
-def p_tipo_beca():
-    mostrar_catalogo_becas()
-    opcion = int(pedir_numero("\nIngresa el número de la beca: ", 1, len(catalogo_becas)))
+def p_tipo_beca(catalogo):
+    
+    mostrar_catalogo_becas(catalogo)
+    opcion = pedir_entero("\nIngresa el número de la beca: ", 1, len(catalogo))
     return opcion - 1
 
-#Evalua al aspirante, le da un porcentaje al azar y guarda la solicitud
-def evaluar_solicitud(indice_beca, promedio, semestre, nombre_aspirante):
-    beca = catalogo_becas[indice_beca]
-    nombre = beca[0]
-    prom_min = beca[1]
 
-    if nombre == "Lideres del mañana" and semestre != 1:
-        print("\n Lideres del mañana solo es para alumnos de primer ingreso.")
-    elif promedio < prom_min:
-        print("\n Tu promedio (", promedio, ") es menor al mínimo requerido (", prom_min, ").")
+def mostrar_detalle_beca(catalogo):
+    
+    indice = p_tipo_beca(catalogo)
+    beca = catalogo[indice]
+
+    print("\n DATOS DEL CATÁLOGO")
+    for encabezado, dato in zip(ENCABEZADOS, beca):
+        print(" ", encabezado, ":", dato)
+
+    print("\n REQUISITOS Y OBLIGACIONES (fuente: reglamento oficial)")
+    for linea in leer_seccion(ARCHIVO_INFO, beca[COL_NOMBRE]):
+        print(linea)
+
+
+def mostrar_obligaciones():
+    
+    print()
+    for linea in leer_seccion(ARCHIVO_INFO, "Obligaciones del becario"):
+        print(linea)
+    for linea in leer_seccion(ARCHIVO_INFO, "Programa de Becarios"):
+        print(linea)
+
+
+
+# OPCIÓN 2 - REGISTRAR SOLICITUD
+
+def evaluar_solicitud(beca, promedio, semestre, paa):
+  
+    if beca[COL_PRIMER_INGRESO] == "S" and semestre != 1:
+        return [False, 0, "Esta beca solo es para alumnos de primer ingreso."]
+
+    if promedio < beca[COL_PROM_MIN]:
+        return [False, 0, "Tu promedio (" + str(promedio) + ") es menor al mínimo ("
+                + str(beca[COL_PROM_MIN]) + ")."]
+
+    if semestre == 1 and paa < beca[COL_PAA_MIN]:
+        return [False, 0, "Tu puntaje PAA (" + str(paa) + ") es menor al mínimo ("
+                + str(beca[COL_PAA_MIN]) + ")."]
+
+    porcentaje = random.randint(beca[COL_PORC_MIN], beca[COL_PORC_MAX])
+    return [True, porcentaje, "Cumples los requisitos."]
+
+
+def registrar_solicitud(catalogo, solicitudes):
+
+    nombre = pedir_nombre("Nombre completo del aspirante: ")
+    indice = p_tipo_beca(catalogo)
+    beca = catalogo[indice]
+
+    semestre = pedir_entero("¿En qué semestre estás?,si eres de nuevo ingreso coloca 1: ", 1, 10)
+    promedio = pedir_decimal("¿Cuál es tu promedio? (0-100): ", 0, 100)
+
+    paa = 0
+    
+    if semestre == 1:
+        paa = pedir_entero("¿Cuál es tu puntaje de la PAA? (400-1600): ", 400, 1600)
+
+    resultado = evaluar_solicitud(beca, promedio, semestre, paa)
+    aprobada = resultado[0]
+    porcentaje = resultado[1]
+    motivo = resultado[2]
+
+    folio = FOLIO_INICIAL + len(solicitudes)
+
+    if aprobada:
+        estado = "APROBADA"
+        print("\n¡FELICIDADES", nombre + "! Solicitud aprobada para",
+              beca[COL_NOMBRE], "con", porcentaje, "%")
+        print("Para conservarla necesitas promedio de", beca[COL_PROM_CONS],
+              "o más cada semestre.")
     else:
-        porcentaje = random.randint(beca[2], beca[3])
-        folio = 5001 + len(historial_solicitudes)
-        print("\n¡FELICIDADES", nombre_aspirante, "! Solicitud aprobada para", nombre, "con", porcentaje, "%")
-        print("Tu folio es:", folio)
+        estado = "RECHAZADA"
+        print("\nSolicitud rechazada:", motivo)
 
-        solicitud = [folio, nombre_aspirante, nombre, promedio, semestre, porcentaje]
-        historial_solicitudes.append([str(dato) for dato in solicitud])
-        guardar_solicitud(ARCHIVO, solicitud)
+    print("Tu folio es:", folio)
 
-#Función para mostrar el historial ordenado por porcentaje 
-def mostrar_historial():
-    if not historial_solicitudes:
+    solicitud = [folio, nombre, beca[COL_NOMBRE], promedio, semestre, paa, porcentaje, estado]
+    solicitudes.append(solicitud)
+    guardar_solicitud(ARCHIVO_SOLICITUDES, solicitud)
+
+
+
+# OPCIONES 3 y 4 - HISTORIAL Y BÚSQUEDA
+
+
+def imprimir_solicitud(sol):
+    
+    print("Folio:", sol[0], "| Alumno:", sol[1], "| Beca:", sol[2],
+          "| Promedio:", sol[3], "|", sol[7], "| Asignado:", str(sol[6]) + "%")
+
+
+def mostrar_historial(solicitudes):
+    
+    if not solicitudes:
         print("\nNo hay solicitudes registradas todavía.")
         return
 
-    print("\n Historial de solicitudes")
-    ordenadas = sorted(historial_solicitudes, key=lambda sol: int(sol[5]), reverse=True)
-    for sol in ordenadas:
-        print("Folio:", sol[0], "| Alumno:", sol[1], "| Beca:", sol[2], "| Asignado:", sol[5], "%")
+    print("\n1. Ordenar por folio")
+    print("2. Ordenar por porcentaje asignado")
+    orden = pedir_entero("Elige: ", 1, 2)
 
-#Función para buscar solicitudes por nombre
-def buscar_solicitud():
-    texto = input("Nombre a buscar: ").strip().lower()
-    encontradas = [sol for sol in historial_solicitudes if texto in sol[1].lower()]
+    match orden:
+        case 1:
+            lista = sorted(solicitudes, key=lambda sol: sol[0])
+        case 2:
+            lista = sorted(solicitudes, key=lambda sol: sol[6], reverse=True)
+
+    print("\n HISTORIAL DE SOLICITUDES")
+    for sol in lista:
+        imprimir_solicitud(sol)
+
+
+def buscar_por_nombre(solicitudes):
+    
+    texto = input("Escribe el nombre o parte del nombre a buscar: ").strip().lower()
+    encontradas = [sol for sol in solicitudes if texto in sol[1].lower()]
+
     if not encontradas:
-        print("\nNo se encontró ninguna solicitud con ese nombre.")
-    for sol in encontradas:
-        print("Folio:", sol[0], "| Alumno:", sol[1], "| Beca:", sol[2], "| Asignado:", sol[5], "%")
+        print("\nNo se encontraron solicitudes con ese nombre.")
+    else:
+        print("\nSe encontraron", len(encontradas), "solicitud(es):")
+        for sol in encontradas:
+            imprimir_solicitud(sol)
 
-#Función que arma una matriz [beca, cantidad de solicitudes] y la recorre
-def mostrar_estadisticas():
-    matriz = []
-    for beca in catalogo_becas:
-        cantidad = 0
-        for sol in historial_solicitudes:
-            if sol[2] == beca[0]:
-                cantidad = cantidad + 1
-        matriz.append([beca[0], cantidad])
 
-    print("\n Solicitudes aprobadas por beca")
-    total = 0
-    for fila in matriz:
-        print(fila[0], ":", fila[1])
-        total = total + fila[1]
-    print("Total:", total)
+
+# OPCIÓN 5 - ESTADÍSTICAS (USO DE MATRIZ)
+
+
+def generar_matriz_resumen(catalogo, solicitudes):
+    
+    nombres = [beca[COL_NOMBRE] for beca in catalogo]
+    matriz = [[0, 0] for beca in catalogo]
+
+    for sol in solicitudes:
+        if sol[2] in nombres:
+            fila = nombres.index(sol[2])
+            if sol[7] == "APROBADA":
+                matriz[fila][0] = matriz[fila][0] + 1
+            else:
+                matriz[fila][1] = matriz[fila][1] + 1
+    return matriz
+
+
+def mostrar_estadisticas(catalogo, solicitudes):
+
+    if not solicitudes:
+        print("\nNo hay solicitudes registradas todavía.")
+        return
+
+    matriz = generar_matriz_resumen(catalogo, solicitudes)
+
+    print("\n ESTADÍSTICAS POR BECA")
+    print("Beca | Aprobadas | Rechazadas | Total")
+    
+    for f in range(len(matriz)):
+        total_fila = matriz[f][0] + matriz[f][1]
+        print(catalogo[f][COL_NOMBRE], "|", matriz[f][0], "|", matriz[f][1], "|", total_fila)
+
+    
+    nombres_columnas = ["aprobadas", "rechazadas"]
+    for c in range(2):
+        total_columna = 0
+        for f in range(len(matriz)):
+            total_columna = total_columna + matriz[f][c]
+        print("Total de solicitudes", nombres_columnas[c], ":", total_columna)
+
+    porcentajes = [sol[6] for sol in solicitudes if sol[7] == "APROBADA"]
+    if porcentajes:
+        promedio_porc = sum(porcentajes) / len(porcentajes)
+        print("Porcentaje promedio asignado a aprobadas:", round(promedio_porc, 1), "%")
+
+
 
 def main():
+    print(" ████ ███  ████ █████ █████ █   █  ███     ████  █████    ████  █████  ███   ███   ████    ███ █████ █████  ████ █   █ ")
+    print("█      █  █       █   █     ██ ██ █   █    █   █ █        █   █ █     █     █   █ █         █    █   █     █     ██ ██ ")
+    print(" ███   █   ███    █   ████  █ █ █ █████    █   █ ████     ████  ████  █     █████  ███      █    █   ████   ███  █ █ █ ")
+    print("    █  █      █   █   █     █   █ █   █    █   █ █        █   █ █     █     █   █     █     █    █   █         █ █   █ ")
+    print("████  ███ ████    █   █████ █   █ █   █    ████  █████    ████  █████  ███  █   █ ████     ███   █   █████ ████  █   █ ")
 
-    print (" ████ ███  ████ █████ █████ █   █  ███     ████  █████    ████  █████  ███   ███   ████    ███ █████ █████  ████ █   █ ")
-    print ("█      █  █       █   █     ██ ██ █   █    █   █ █        █   █ █     █     █   █ █         █    █   █     █     ██ ██ ")
-    print (" ███   █   ███    █   ████  █ █ █ █████    █   █ ████     ████  ████  █     █████  ███      █    █   ████   ███  █ █ █ ")
-    print ("    █  █      █   █   █     █   █ █   █    █   █ █        █   █ █     █     █   █     █     █    █   █         █ █   █ ")
-    print ("████  ███ ████    █   █████ █   █ █   █    ████  █████    ████  █████  ███  █   █ ████     ███   █   █████ ████  █   █ ")
+    
+    catalogo = cargar_catalogo(ARCHIVO_CATALOGO)
+    solicitudes = cargar_solicitudes(ARCHIVO_SOLICITUDES)
+    print("\nSe cargaron", len(catalogo), "becas y", len(solicitudes), "solicitudes guardadas.")
 
     flag = True
     while flag:
-        print("\n1. Consultar requisitos de becas")
+        print("\n1. Consultar catálogo y requisitos de becas")
         print("2. Registrar solicitud de beca")
         print("3. Ver historial de solicitudes")
         print("4. Buscar solicitud por nombre")
         print("5. Ver estadísticas")
-        print("6. Salir")
+        print("6. Ver obligaciones del becario")
+        print("7. Salir")
 
-        opcion = input("\nSelecciona una opción: ")
+        opcion = input("\nSelecciona una opción: ").strip()
 
         match opcion:
             case "1":
-                mostrar_catalogo_becas()
-
+                mostrar_detalle_beca(catalogo)
             case "2":
-                nombre_usr = pedir_nombre()
-                indice_beca = p_tipo_beca()
-                semestre = int(pedir_numero("¿Cuál es tu semestre? ", 1, 10))
-                promedio = pedir_numero("¿Cuál es tu promedio? ", 0, 100)
-                evaluar_solicitud(indice_beca, promedio, semestre, nombre_usr)
-
+                registrar_solicitud(catalogo, solicitudes)
             case "3":
-                mostrar_historial()
-
+                mostrar_historial(solicitudes)
             case "4":
-                buscar_solicitud()
-
+                buscar_por_nombre(solicitudes)
             case "5":
-                mostrar_estadisticas()
-
+                mostrar_estadisticas(catalogo, solicitudes)
             case "6":
+                mostrar_obligaciones()
+            case "7":
                 print("\nGracias por usar el sistema de becas. ¡Hasta luego!")
                 flag = False
-
             case _:
-                print("\nOpción no válida. Ingresa un número del 1 al 6.")
+                print("\nOpción no válida. Ingresa un número del 1 al 7.")
 
 
 main()
-
