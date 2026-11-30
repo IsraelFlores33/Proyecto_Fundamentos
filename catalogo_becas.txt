@@ -1,0 +1,8 @@
+Beca Socioeconómica|85|1220|10|80|85|N
+Beca al Talento Académico|90|1360|70|70|85|S
+Préstamo Educativo|70|0|5|25|70|N
+Beca al Talento Estudiantil|80|0|10|100|80|S
+Beca al Talento Emprendedor|80|0|70|70|80|S
+Beca al Talento Creativo|80|0|70|70|80|S
+Beca al Talento Transformador|80|0|70|70|80|S
+Líderes del Mañana|90|1360|100|100|85|S

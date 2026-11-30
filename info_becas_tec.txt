@@ -1,0 +1,131 @@
+=== Conceptos generales ===
+- Beca: el Tec exenta un porcentaje de la colegiatura y NO se devuelve.
+- Préstamo educativo: un porcentaje de la colegiatura cuyo pago se difiere (se paga después).
+  No se otorga a estudiantes extranjeros.
+- Combinación beca + préstamo: solo en profesional; se debe devolver la parte de préstamo.
+- Si un estudiante gana más de un programa, debe elegir solo uno (Art. 49).
+- El porcentaje final lo asigna el Comité de Becas; el número de becas es limitado.
+
+=== Beca Socioeconómica ===
+Para quién: estudiantes de nuevo ingreso o actuales que necesitan apoyo para pagar la colegiatura.
+Porcentaje: beca + préstamo hasta 80% (hasta 90% en casos excepcionales). Préstamo máximo 25%.
+Requisitos para obtenerla (Arts. 39-42):
+- Llenar la solicitud en línea y pagar la cuota administrativa.
+- Egresados de PrepaTec: promedio de preparatoria mínimo de 85/100.
+- Primer ingreso de prepa externa: promedio 85 con PAA de 1220, o promedio 90 con PAA de 1170.
+- Reingreso: promedio del plan de estudios de 85 y cursar al menos 12 créditos (32 unidades).
+Para conservarla (Art. 55): promedio de beca de 85/100 cada periodo + requisitos generales.
+
+=== Beca al Talento Académico ===
+Para quién: aspirantes con alto desempeño académico, sin importar su situación económica.
+Porcentaje: 70% (prepa externa) u 80% (PrepaTec). Se puede complementar con hasta 20% de
+préstamo, máximo 90% en total.
+Requisitos para obtenerla (Art. 44):
+- Ser admitido en el periodo de la convocatoria.
+- PAA de al menos 1360 puntos.
+- Promedio mínimo de 90/100 en el ciclo anterior.
+- Pagar el anticipo de colegiatura en la fecha indicada.
+- Ser seleccionado por promedio y PAA.
+- Cursar al menos un semestre en el campus que asignó la beca.
+Para conservarla (Art. 56): promedio de beca de 85/100 + requisitos generales.
+
+=== Préstamo Educativo ===
+Para quién: estudiantes que necesitan diferir el pago de parte de la colegiatura.
+Porcentaje: hasta 25% (o hasta 20% como complemento de una beca al talento).
+Requisitos para obtenerlo (Art. 48):
+- Solicitud en línea y pago de la cuota.
+- No estar condicionado académicamente por Servicios Escolares.
+- No tener otros préstamos educativos externos.
+- Promedio acumulado mínimo de 70/100 en el plan de estudios.
+- Contar con un obligado solidario (aval) que cumpla los requisitos.
+Para conservarlo (Art. 66): no estar condicionado académicamente y estar al corriente en pagos.
+
+=== Beca al Talento Estudiantil ===
+Para quién: aspirantes con talento deportivo (atlético), artístico o de liderazgo.
+Porcentaje: según el tabulador de cada área; talento atlético excepcional hasta 100%.
+Se puede complementar con hasta 20% de préstamo (90% en total).
+Requisitos: ser de primer ingreso, demostrar trayectoria en la disciplina y ser seleccionado.
+La disponibilidad de disciplinas depende del campus. No se conserva al cambiar de campus.
+Para conservarla (Art. 57):
+- Artístico y liderazgo: promedio de 80/100, cumplir las actividades del programa y
+  mantener estatus regular.
+- Atlético: según la evaluación atlética; máximo dos semestres adicionales a la duración
+  oficial de la carrera.
+
+=== Beca al Talento Emprendedor ===
+Para quién: aspirantes con proyectos de emprendimiento.
+Porcentaje: 70% (Beca Perfiles: 20%). Complemento de hasta 20% de préstamo (90% en total).
+Requisitos (Art. 46): ser de primer ingreso a primer semestre, tener al menos un pretotipo o
+prototipo, cumplir el estándar académico y ser seleccionado.
+Para conservarla (Art. 58): promedio de 80/100, cursar al menos 12 créditos (32 unidades)
+en el semestre y tener desempeño satisfactorio.
+
+=== Beca al Talento Creativo ===
+Para quién: aspirantes a carreras de Estudios Creativos o Ambiente Construido
+(excepto Ingeniería Civil).
+Porcentaje: 70% (Beca Perfiles Creativo: 20%). Complemento de hasta 20% de préstamo.
+Requisitos (Art. 47): ser de primer ingreso, tener al menos dos proyectos de autoría propia
+y ser seleccionado.
+Para conservarla (Art. 59): promedio de 80/100 y desempeño satisfactorio.
+
+=== Beca al Talento Transformador ===
+Para quién: aspirantes a Derecho, Economía o Relaciones Internacionales.
+Porcentaje: 70%. Complemento de hasta 20% de préstamo (90% en total).
+Requisitos (Art. 51): ser de primer ingreso y entregar un documento escrito con un problema
+de México, una propuesta de solución y referencias; ser seleccionado.
+Para conservarla (Art. 60): promedio de 80/100 y desempeño satisfactorio.
+
+=== Líderes del Mañana ===
+Para quién: jóvenes con excelencia académica, liderazgo y compromiso social que, por su
+situación económica, necesitan un apoyo del 100%.
+Porcentaje: 100% de beca durante toda la carrera + seguro de gastos médicos mayores.
+Requisitos (Art. 43):
+- Promedio de preparatoria de al menos 90/100.
+- PAA de al menos 1360 puntos.
+- Necesidad económica del 100% para cubrir la colegiatura.
+- Evidencia de perfil de liderazgo y sensibilidad social.
+- Ser de primer ingreso. No se paga cuota de solicitud.
+Para conservarla (Arts. 62-63): promedio de 85/100 y participar en el seguimiento
+académico del campus, además de los requisitos generales.
+
+=== Requisitos generales de conservación ===
+Aplican a todas las becas (Art. 54):
+- Aprobar todas las materias del periodo y de los cursos intensivos.
+- Participar satisfactoriamente en el Programa de Becarios.
+- Cursar al menos 36 créditos al año (entre periodos regulares e intensivos).
+- Baja de materias: máximo 3 créditos por semestre y 9 en toda la carrera (Art. 64).
+- Cambio de carrera: lo aprueba el comité si las materias extra suman 36 créditos o menos (Art. 65).
+Estatus de la beca (Arts. 67, 68 y 72): Regular, Sujeto a condición, Condicionado,
+Reducción (la beca baja 10%) o Cancelación.
+- 0 faltas: se mantiene el estatus.
+- 1 falta: pasa a Condicionado.
+- 2 faltas: Reducción.
+- 3 o más faltas: Cancelación.
+Cuentan como falta: no cumplir el Programa de Becarios, reprobar materias o tener un
+promedio menor al requerido.
+
+=== Obligaciones del becario ===
+Según los Arts. 75 y 76, el becario debe:
+- Firmar los documentos que formalizan su beca o préstamo.
+- Participar cada periodo en el Programa de Becarios.
+- Mantener el promedio mínimo de su beca.
+- Cumplir todo lo que pide el reglamento.
+- Pedir a tiempo la suspensión o reactivación de su beca si la necesita.
+- Revisar cada semestre el estatus de su beca en el Portal de Estudiantes.
+- Actuar conforme a las normas y el Código de Ética del Tec; una falta grave puede
+  cancelar la beca de inmediato.
+
+=== Programa de Becarios ===
+(Arts. 80, 83 y 87)
+- 80 horas por semestre y 25 horas en periodo intensivo.
+- Se realiza desde la segunda semana de clases hasta la penúltima.
+- En profesional empieza a partir del segundo semestre de tener la beca.
+- Los becarios de talento (artístico, atlético, liderazgo, emprendedor, creativo,
+  transformador) y Líderes del Mañana siempre deben participar.
+- Al final se evalúa como "Regular" (cumplió) o "Incumplimiento" (se notifica por escrito).
+
+=== Fuentes ===
+- Reglamento de Becas y Préstamos Educativos para Preparatoria y Profesional 2025:
+  https://dev3.tec.mx/sites/default/files/inline-files/becas-prep-profesional-2025.pdf
+- Página oficial de becas de profesional: https://tec.mx/es/profesional/becas
+- Programa Líderes del Mañana: https://lideresdelmanana.tec.mx

@@ -1,0 +1,4 @@
+1001|Israel Flores|Beca Socioeconómica|85.0|1|1400|31|APROBADA
+1002|Alma Garcia|Beca al Talento Creativo|90.0|2|0|0|RECHAZADA
+1003|Karlo Patricio|Beca Socioeconómica|95.0|1|1500|62|APROBADA
+1004|Juan Trejo|Beca al Talento Académico|95.0|1|1490|70|APROBADA
